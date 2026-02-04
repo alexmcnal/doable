@@ -1,0 +1,17 @@
+<div id="update">
+  <%= turbo_stream_from @project, "update" %>
+  <%= render @project %>
+</div>
+
+<ul>
+  <% @project.todos.each do |todo| %>
+    <li>
+      <%= link_to todo.name, todo_path(todo) %>
+      <% if todo.completed %>✅<% end %>
+    </li>
+  <% end %>  
+</ul>
+
+<%= render "form", project: @project%>
+
+<%= button_to "Delete ProjecT", project_path(@project), method: :delete%>

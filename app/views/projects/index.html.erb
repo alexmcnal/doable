@@ -1,0 +1,16 @@
+<h1>Projects</h1>
+
+<div>
+  <%= turbo_stream_from "projects" %>
+  
+  <div id="projects">
+    <% @projects.each do |project| %>
+      <div>
+        <%= link_to project_path(project) do %>
+          <%= render partial: "projects/project", collection: [project], cached: true %> 
+          <%# this is inefficient due to %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>
